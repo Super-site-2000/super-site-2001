@@ -1,0 +1,652 @@
+@import "tailwindcss";
+
+/* ── Theme Tokens ── */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Core palette */
+  --color-obsidian: #06070E;
+  --color-forest: #29524A;
+  --color-mint: #ACF39D;
+  --color-blush: #F3E8EE;
+  --color-lavender: #E9E6FF;
+  --color-crimson: #931F1D;
+}
+
+/* ── Base resets & fluid typography ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-obsidian);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis smooth scroll compatibility (avoids fighting native CSS scroll-behavior) */
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ── Fluid Display Headings ── */
+.display-hero {
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.display-h2 {
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.display-h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ── Eyebrow / Tag Labels ── */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Skip-to-content link ── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-mint);
+  color: var(--color-obsidian);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Focus visible outlines ── */
+:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+/* Light section context */
+.light-section :focus-visible,
+[data-theme="light"] :focus-visible {
+  outline-color: var(--color-forest);
+}
+
+/* ── Smooth transitions ── */
+a,
+button {
+  transition: color 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Tactile press feedback on pill buttons & filters */
+button.rounded-full:active:not(:disabled),
+a.rounded-full:active {
+  transform: scale(0.98);
+}
+
+/* Navbar animated underline */
+.ccs-nav-link {
+  position: relative;
+}
+
+.ccs-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.35rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-mint);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-nav-link:hover::after,
+.ccs-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ── Leaflet fixes ── */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+}
+
+#upl-map {
+  background-color: #f6f2ee;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Hero dot-grid architectural pattern ── */
+.hero-dot-grid {
+  background-image: radial-gradient(circle, rgba(172, 243, 157, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Custom Leaflet Markers & Popups ── */
+.ccs-map-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.ccs-map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(6, 7, 14, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ccs-map-pin--event,
+.ccs-map-pin--campus {
+  width: 42px;
+  height: 42px;
+  border-radius: 0.65rem;
+  background-color: var(--color-forest);
+  color: var(--color-mint);
+}
+
+.ccs-map-pin--mobility {
+  border-radius: 9999px;
+  background-color: var(--color-obsidian);
+  color: var(--color-mint);
+}
+
+.ccs-map-pin--eco,
+.ccs-map-pin--food {
+  border-radius: 9999px;
+  background-color: var(--color-lavender);
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+
+.ccs-map-pin--active {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px var(--color-mint), 0 8px 20px rgba(6, 7, 14, 0.4);
+  animation: ccsPinPulse 2.2s ease-in-out infinite;
+}
+
+.ccs-leaflet-popup .leaflet-popup-content-wrapper {
+  border-radius: 0.5rem;
+  border: 1px solid rgba(6, 7, 14, 0.14);
+  box-shadow: 0 12px 30px rgba(6, 7, 14, 0.18);
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-obsidian);
+}
+
+.ccs-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: 270px !important;
+  line-height: 1.5;
+}
+
+.ccs-leaflet-popup .leaflet-popup-close-button {
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  color: var(--color-obsidian);
+  font-size: 18px;
+}
+
+.ccs-leaflet-popup .leaflet-popup-close-button:hover {
+  background-color: var(--color-blush);
+}
+
+.leaflet-container a.ccs-popup-cta {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.leaflet-container a.ccs-popup-cta:hover {
+  color: #ffffff;
+  filter: brightness(1.1);
+}
+
+.leaflet-container a.ccs-popup-gps {
+  color: var(--color-forest);
+  text-decoration: none;
+}
+
+.leaflet-container a.ccs-popup-gps:hover {
+  color: var(--color-forest);
+}
+
+/* ── Save-session button hover/focus swap ── */
+.save-session-btn.is-saved .saved-hover-label {
+  display: none;
+}
+
+.save-session-btn.is-saved:hover .saved-default-label,
+.save-session-btn.is-saved:focus-visible .saved-default-label {
+  display: none;
+}
+
+.save-session-btn.is-saved:hover .saved-hover-label,
+.save-session-btn.is-saved:focus-visible .saved-hover-label {
+  display: inline-flex;
+}
+
+/* ── Editorial Animations (Zero Dependencies) ── */
+@keyframes ccsHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ccs-hero-enter {
+  animation: ccsHeroEnter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ccs-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes ccsPinPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px var(--color-mint), 0 8px 20px rgba(6, 7, 14, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(172, 243, 157, 0.55), 0 8px 22px rgba(6, 7, 14, 0.45);
+  }
+}
+
+@keyframes ccsBadgePop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.26);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ccs-badge-pop {
+  animation: ccsBadgePop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Project modal & macOS spring modals / drawer / pills */
+.ccs-modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ccs-modal-panel {
+  opacity: 0;
+  transform: scale(0.94) translateY(14px);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-modal-backdrop.is-open .ccs-modal-panel {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@keyframes ccsSpringModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+#alerts-modal.flex .ccs-alerts-panel {
+  animation: ccsSpringModalIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ccs-mobile-drawer {
+  transform: scale(0.97) translateY(8px);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-mobile-drawer.opacity-100 {
+  transform: scale(1) translateY(0);
+}
+
+@keyframes ccsSpringPillSelect {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#map-filters button[aria-pressed="true"],
+#day-filters button[aria-pressed="true"],
+#axis-filters button[aria-pressed="true"],
+#project-axis-filters button[aria-pressed="true"],
+#co2-mode-buttons button[aria-pressed="true"],
+#my-route-toggle[aria-pressed="true"] {
+  animation: ccsSpringPillSelect 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Cortina em Pirâmide Simétrica + Loading Screen (Eco Mode OFF) ── */
+@keyframes ccs-curtain-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+html.eco-mode-off.curtain-loading::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  background-color: #060A0D;
+  pointer-events: none;
+}
+
+html.eco-mode-off.curtain-loading::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  margin-top: -47px;
+  z-index: 100001;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='32' r='29' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M47 17C30 17 19 26.5 19 42c15.5 0 28-9.5 28-25Z' fill='%23FFFFFF'/%3E%3Cpath d='M18 46c8-8.5 15-15 24-21' stroke='%23060A0D' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='46' r='4' fill='%236EE7B7'/%3E%3C/svg%3E");
+  animation: ccs-curtain-pulse 1.1s ease-in-out infinite;
+}
+
+#ccs-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.ccs-curtain-col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 120vh;
+  transform: translate3d(0, 120%, 0);
+  will-change: transform;
+}
+
+.ccs-curtain-cap {
+  width: 100%;
+  height: clamp(64px, 9vw, 120px);
+  background: #6EE7B7;
+  flex-shrink: 0;
+}
+
+.ccs-curtain-body {
+  width: 100%;
+  flex: 1;
+  background: #060A0D;
+}
+
+#ccs-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #060A0D;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.ccs-loader-icon {
+  width: 4rem;
+  height: 4rem;
+  color: #FFFFFF;
+  animation: ccs-curtain-pulse 1.1s ease-in-out infinite;
+}
+
+.ccs-loader-label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ccs-page-curtain,
+  #ccs-page-loader,
+  html.eco-mode-off.curtain-loading::before,
+  html.eco-mode-off.curtain-loading::after {
+    display: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Eco Mode & Motion Graphics Layer (fotos permanecem sempre visíveis) ── */
+.eco-pixel-canvas {
+  pointer-events: none !important;
+}
+
+.eco-mode-on .eco-mode-off-only,
+.eco-mode-on #ccs-page-curtain,
+.eco-mode-on #ccs-page-loader,
+.eco-mode-on #ccs-floating-cursor,
+.eco-mode-on .eco-pixel-canvas {
+  display: none !important;
+}
+
+html.eco-mode-off .ccs-index-hero {
+  background-color: #04070A;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+html.eco-mode-off .ccs-mapa-hero {
+  min-height: 60svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Marquee contínua infinita para Parcerias (sem pausa no hover) */
+@keyframes ccsMarqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ccs-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ccsMarqueeScroll 34s linear infinite;
+}
+
+.ccs-word-mask {
+  padding-top: 0.06em;
+  padding-bottom: 0.14em;
+  padding-left: 0.08em;
+  padding-right: 0.08em;
+  margin-top: -0.06em;
+  margin-bottom: -0.14em;
+  margin-left: -0.08em;
+  margin-right: -0.08em;
+}
+
+/* Impedir conflito entre CSS transitions e GSAP transform/clipPath quando Full Motion está ativo */
+html.motion-active [data-motion-card],
+html.motion-active [data-tilt-card] {
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+
+.ccs-tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    260px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(172, 243, 157, 0.18),
+    transparent 68%
+  );
+  z-index: 2;
+}
+
+/* Toast não bloqueante do Eco Mode */
+.ccs-eco-toast {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ccs-eco-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Acessibilidade: desativar movimento quando solicitado ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ccs-hero-enter,
+  .ccs-badge-pop,
+  .ccs-map-pin--active,
+  .ccs-marquee-track,
+  #alerts-modal.flex .ccs-alerts-panel,
+  #map-filters button[aria-pressed="true"],
+  #day-filters button[aria-pressed="true"],
+  #axis-filters button[aria-pressed="true"],
+  #project-axis-filters button[aria-pressed="true"],
+  #co2-mode-buttons button[aria-pressed="true"],
+  #my-route-toggle[aria-pressed="true"] {
+    animation: none !important;
+  }
+
+  .ccs-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ccs-modal-backdrop,
+  .ccs-modal-panel,
+  .ccs-mobile-drawer,
+  .ccs-nav-link::after,
+  .ccs-eco-toast,
+  .ccs-tilt-glare,
+  button.rounded-full,
+  a.rounded-full {
+    transition: none !important;
+  }
+
+  button.rounded-full:active:not(:disabled),
+  a.rounded-full:active {
+    transform: none !important;
+  }
+}

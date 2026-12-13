@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="Planta ilustrada do recinto da Conferência Campus Sustentável 2027">
+  <defs>
+    <!-- Grid architectural sutil -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#29524A" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <!-- Solar panel stripes -->
+    <pattern id="solar" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <rect width="14" height="14" fill="#1F403A"/>
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#ACF39D" stroke-opacity="0.35" stroke-width="1.5"/>
+      <line x1="0" y1="7" x2="14" y2="7" stroke="#ACF39D" stroke-opacity="0.2" stroke-width="1"/>
+    </pattern>
+    <!-- Soft shadow for buildings -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#06070E" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Base ground: warm paper -->
+  <rect width="1000" height="700" fill="#F6F2EE"/>
+  <rect width="1000" height="700" fill="url(#grid)"/>
+
+  <!-- Perimeter green parklands -->
+  <path d="M 0 0 L 1000 0 L 1000 700 L 0 700 Z" fill="none" stroke="#29524A" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- Tree clusters & green campus lawns -->
+  <rect x="45" y="45" width="910" height="610" rx="28" fill="#EDF3EE" stroke="#CFE0D5" stroke-width="2"/>
+
+  <!-- Bike lane & north access street -->
+  <path d="M 20 65 L 980 65" stroke="#D8D2CA" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 20 65 L 980 65" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="10 10"/>
+  <!-- Dedicated cycle path along West & South -->
+  <path d="M 90 65 L 90 560 Q 90 620 150 620 L 890 620" fill="none" stroke="#29524A" stroke-opacity="0.22" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 90 65 L 90 560 Q 90 620 150 620 L 890 620" fill="none" stroke="#ACF39D" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+
+  <!-- Pedestrian stone promenade connecting all zones -->
+  <path d="M 295 85 L 295 140 L 490 140 L 490 420" fill="none" stroke="#E5DFD7" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 230 310 L 755 310" fill="none" stroke="#E5DFD7" stroke-width="24" stroke-linecap="round"/>
+  <path d="M 410 380 L 410 540 L 775 540" fill="none" stroke="#E5DFD7" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ═══ ZONE 1: AUDITÓRIO PRINCIPAL (Left-Center) ═══ -->
+  <g filter="url(#softShadow)">
+    <rect x="115" y="135" width="235" height="190" rx="18" fill="#FFFFFF" stroke="#29524A" stroke-width="2.5"/>
+    <!-- Stage & seating arc diagram -->
+    <rect x="135" y="155" width="195" height="32" rx="6" fill="#29524A" fill-opacity="0.1"/>
+    <path d="M 148 212 Q 232 238 317 212" fill="none" stroke="#29524A" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 142 234 Q 232 264 323 234" fill="none" stroke="#29524A" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 138 256 Q 232 290 327 256" fill="none" stroke="#29524A" stroke-opacity="0.15" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="232" y="305" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#29524A" letter-spacing="0.04em">AUDITÓRIO PRINCIPAL</text>
+
+  <!-- ═══ ZONE 2: ÁTRIO & CREDENCIAÇÃO (Center) ═══ -->
+  <g filter="url(#softShadow)">
+    <rect x="385" y="195" width="210" height="165" rx="18" fill="#FFFFFF" stroke="#29524A" stroke-width="2"/>
+    <!-- Skylight timber ribs -->
+    <line x1="405" y1="215" x2="575" y2="215" stroke="#E9E6FF" stroke-width="6" stroke-linecap="round"/>
+    <line x1="405" y1="238" x2="575" y2="238" stroke="#E9E6FF" stroke-width="6" stroke-linecap="round"/>
+    <line x1="405" y1="261" x2="575" y2="261" stroke="#E9E6FF" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="490" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#29524A" letter-spacing="0.04em">ÁTRIO &amp; CREDENCIAÇÃO</text>
+
+  <!-- ═══ ZONE 3: SALA DE WORKSHOPS A (Upper Right) ═══ -->
+  <g filter="url(#softShadow)">
+    <rect x="645" y="115" width="225" height="150" rx="16" fill="#FFFFFF" stroke="#29524A" stroke-width="2"/>
+    <!-- Workshop tables -->
+    <rect x="675" y="140" width="60" height="32" rx="6" fill="#F3E8EE" stroke="#29524A" stroke-opacity="0.25"/>
+    <rect x="765" y="140" width="60" height="32" rx="6" fill="#F3E8EE" stroke="#29524A" stroke-opacity="0.25"/>
+  </g>
+  <text x="757" y="246" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#29524A" letter-spacing="0.04em">SALA DE WORKSHOPS A</text>
+
+  <!-- ═══ ZONE 4: SALA DE PAINÉIS B (Middle Right) ═══ -->
+  <g filter="url(#softShadow)">
+    <rect x="645" y="305" width="225" height="155" rx="16" fill="#FFFFFF" stroke="#29524A" stroke-width="2"/>
+    <rect x="680" y="330" width="155" height="22" rx="4" fill="#E9E6FF"/>
+    <line x1="680" y1="370" x2="835" y2="370" stroke="#29524A" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
+    <line x1="680" y1="388" x2="835" y2="388" stroke="#29524A" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="757" y="440" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#29524A" letter-spacing="0.04em">SALA DE PAINÉIS B</text>
+
+  <!-- ═══ ZONE 5: JARDIM & PÉRGOLA EXTERIOR (South-Center) ═══ -->
+  <g>
+    <rect x="225" y="410" width="365" height="185" rx="28" fill="#DCECE0" stroke="#9FC5AC" stroke-width="2" stroke-dasharray="6 4"/>
+    <!-- Raised urban garden beds -->
+    <rect x="255" y="440" width="76" height="28" rx="6" fill="#29524A" fill-opacity="0.18" stroke="#29524A" stroke-opacity="0.35"/>
+    <rect x="255" y="482" width="76" height="28" rx="6" fill="#29524A" fill-opacity="0.18" stroke="#29524A" stroke-opacity="0.35"/>
+    <!-- Pergola shade slats -->
+    <rect x="360" y="445" width="110" height="90" rx="12" fill="#FFFFFF" fill-opacity="0.65" stroke="#29524A" stroke-opacity="0.3"/>
+  </g>
+  <text x="410" y="575" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#29524A" letter-spacing="0.04em">JARDIM &amp; PÉRGOLA EXTERIOR</text>
+
+  <!-- ═══ ECO FEATURE: TERRAÇO SOLAR (Bridge Deck) ═══ -->
+  <g filter="url(#softShadow)">
+    <rect x="580" y="195" width="70" height="80" rx="10" fill="url(#solar)" stroke="#29524A" stroke-width="2"/>
+  </g>
+
+  <!-- ═══ ECO FEATURE: CANTINA PLANT-BASED & HORTA (South-East) ═══ -->
+  <g filter="url(#softShadow)">
+    <rect x="685" y="490" width="185" height="105" rx="16" fill="#FFFFFF" stroke="#29524A" stroke-width="2"/>
+    <circle cx="725" cy="525" r="14" fill="#ACF39D" fill-opacity="0.45"/>
+    <circle cx="825" cy="525" r="14" fill="#ACF39D" fill-opacity="0.45"/>
+  </g>
+  <text x="777" y="578" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#29524A" letter-spacing="0.04em">CANTINA PLANT-BASED</text>
+
+  <!-- ═══ ECO FEATURE: PARQUE DE BICICLETAS (West Gate) ═══ -->
+  <g>
+    <rect x="115" y="395" width="75" height="100" rx="12" fill="#FFFFFF" stroke="#29524A" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="130" y1="420" x2="175" y2="420" stroke="#29524A" stroke-opacity="0.3" stroke-width="2"/>
+    <line x1="130" y1="438" x2="175" y2="438" stroke="#29524A" stroke-opacity="0.3" stroke-width="2"/>
+    <line x1="130" y1="456" x2="175" y2="456" stroke="#29524A" stroke-opacity="0.3" stroke-width="2"/>
+  </g>
+
+  <!-- Decorative trees around grounds -->
+  <g fill="#B8D8C2" stroke="#7FB192" stroke-width="1.5">
+    <circle cx="72" cy="145" r="18"/>
+    <circle cx="72" cy="215" r="15"/>
+    <circle cx="915" cy="145" r="20"/>
+    <circle cx="920" cy="275" r="17"/>
+    <circle cx="915" cy="490" r="22"/>
+    <circle cx="165" cy="565" r="22"/>
+    <circle cx="215" cy="585" r="16"/>
+    <circle cx="525" cy="115" r="16"/>
+  </g>
+
+  <!-- Entrance Plaza Marker (North) -->
+  <rect x="235" y="75" width="120" height="36" rx="18" fill="#06070E"/>
+  <text x="295" y="97" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#ACF39D" letter-spacing="0.08em">ENTRADA PRINCIPAL</text>
+
+  <!-- Compass Rose & Map Scale -->
+  <g transform="translate(925, 625)">
+    <circle cx="0" cy="0" r="22" fill="#FFFFFF" fill-opacity="0.9" stroke="#29524A" stroke-opacity="0.25"/>
+    <polygon points="0,-14 4,0 0,-3 -4,0" fill="#29524A"/>
+    <polygon points="0,14 4,0 0,3 -4,0" fill="#29524A" fill-opacity="0.3"/>
+    <text x="0" y="-26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#29524A">N</text>
+  </g>
+
+  <!-- Title Cartouche (Bottom Left) -->
+  <g transform="translate(65, 646)">
+    <text x="0" y="0" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#29524A" letter-spacing="0.12em">PLANTA DO EVENTO · CCS 2027 · LISBOA</text>
+  </g>
+</svg>
