@@ -344,8 +344,7 @@ function renderFooter(onToggleEco) {
       <div class="grid gap-8 md:grid-cols-3">
         <!-- Coluna 1: Sobre -->
         <div>
-          <div class="inline-flex items-center gap-2 mb-4">
-            ${icon('leaf', 'w-5 h-5 text-mint shrink-0')}
+          <div class="mb-4">
             <span class="text-white font-bold">CCS 2027</span>
           </div>
           <p class="text-sm leading-relaxed mb-5">
@@ -410,6 +409,21 @@ function renderFooter(onToggleEco) {
 
       <div class="mt-10 border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
         <p>© 2027 CCS — Conferência Campus Sustentável · Lisboa.</p>
+        <!-- 3 botões invisíveis: substitua href="#" pelos URLs pretendidos -->
+        <div class="flex items-center gap-2">
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 1"
+            class="inline-flex items-center justify-center rounded px-3 py-1.5 min-h-[28px] bg-obsidian text-obsidian hover:bg-obsidian hover:text-obsidian border border-obsidian no-underline select-none">
+            Link 1
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 2"
+            class="inline-flex items-center justify-center rounded px-3 py-1.5 min-h-[28px] bg-obsidian text-obsidian hover:bg-obsidian hover:text-obsidian border border-obsidian no-underline select-none">
+            Link 2
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 3"
+            class="inline-flex items-center justify-center rounded px-3 py-1.5 min-h-[28px] bg-obsidian text-obsidian hover:bg-obsidian hover:text-obsidian border border-obsidian no-underline select-none">
+            Link 3
+          </a>
+        </div>
         <div class="flex flex-wrap items-center gap-4">
           <a href="/privacidade.html#privacidade" class="text-white/60 hover:text-mint transition no-underline py-1">Política de Privacidade</a>
           <span aria-hidden="true" class="text-white/25">·</span>
