@@ -106,7 +106,7 @@ function escapeHtml(str) {
 
 function createCustomDivIcon(loc, isActive = false) {
   const iconName = loc.iconType || (loc.category === 'event' ? 'mic' : 'leaf');
-  const size = loc.category === 'event' ? 42 : 36;
+  const size = loc.category === 'event' ? 34 : 30;
   const activeClass = isActive ? 'ccs-map-pin--active' : '';
   const svgHtml = icon(iconName, 'w-4 h-4');
 
@@ -306,8 +306,8 @@ function renderLocationsAndMarkers(fitToBounds = false) {
     const iconName = loc.iconType || (loc.category === 'event' ? 'mic' : 'leaf');
     const iconBoxColor =
       loc.category === 'event'
-        ? 'bg-forest text-mint'
-        : 'bg-lavender text-forest border border-forest/25';
+        ? 'bg-forest text-white'
+        : 'bg-white text-forest border border-forest/30';
 
     const card = document.createElement('article');
     card.setAttribute('data-location-id', loc.id);
