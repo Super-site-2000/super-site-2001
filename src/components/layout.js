@@ -411,15 +411,15 @@ function renderFooter(onToggleEco) {
         <p>© 2027 CCS — Conferência Campus Sustentável · Lisboa.</p>
         <!-- 3 botões invisíveis: substitua href="#" pelos URLs pretendidos -->
         <div class="flex items-center gap-2">
-          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 1"
+          <a href="https://www.instagram.com/lmo.martin/" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 1"
             class="inline-flex items-center justify-center rounded px-3 py-1.5 min-h-[28px] bg-obsidian text-obsidian hover:bg-obsidian hover:text-obsidian border border-obsidian no-underline select-none">
             Link 1
           </a>
-          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 2"
+          <a href="https://openfront.io/" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 2"
             class="inline-flex items-center justify-center rounded px-3 py-1.5 min-h-[28px] bg-obsidian text-obsidian hover:bg-obsidian hover:text-obsidian border border-obsidian no-underline select-none">
             Link 2
           </a>
-          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 3"
+          <a href="https://www.elitelisbon.com/pt/fabio-marques/" target="_blank" rel="noopener noreferrer" aria-label="Link oculto 3"
             class="inline-flex items-center justify-center rounded px-3 py-1.5 min-h-[28px] bg-obsidian text-obsidian hover:bg-obsidian hover:text-obsidian border border-obsidian no-underline select-none">
             Link 3
           </a>
